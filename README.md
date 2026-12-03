@@ -1,5 +1,7 @@
 # GitHub Actions
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 My custom actions for reuse in GitHub Actions CI/CD pipelines.
 
 ## Usage
