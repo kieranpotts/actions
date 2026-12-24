@@ -44,9 +44,9 @@ consumers as `kieranpotts/actions/<name>@<ref>`.
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
-- [**TS-32: Bash**](https://kieranpotts.com/standards/032)
-- [**TS-35: Python**](https://kieranpotts.com/standards/035)
-- [**TS-36: ECMAScript (JavaScript/TypeScript)**](https://kieranpotts.com/standards/036)
-- [**TS-58: Docker**](https://kieranpotts.com/standards/058)
-- [**TS-60: GitHub Actions**](https://kieranpotts.com/standards/060)
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)
+- [**TS-32: Bash**](https://kieranpotts.com/standards/032/AGENTS.md)
+- [**TS-35: Python**](https://kieranpotts.com/standards/035/AGENTS.md)
+- [**TS-36: ECMAScript (JavaScript/TypeScript)**](https://kieranpotts.com/standards/036/AGENTS.md)
+- [**TS-58: Docker**](https://kieranpotts.com/standards/058/AGENTS.md)
+- [**TS-60: GitHub Actions**](https://kieranpotts.com/standards/060/AGENTS.md)
