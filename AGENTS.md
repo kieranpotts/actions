@@ -39,6 +39,9 @@ consumers as `kieranpotts/actions/<name>@<ref>`.
 
 - MUST follow the commit message format enforced by `.pre-commit-config.yaml`.
 
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
+
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
