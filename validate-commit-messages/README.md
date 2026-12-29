@@ -1,13 +1,13 @@
 # Validate commit messages
 
-This action validates the format of commit messages. The action checks all commits added since the last push.
+This action validates the format of commit messages. The action checks all commits added since the last push. On the first push of a branch, it checks the commits that are not on any other branch. This needs the full history, so check out the repository with `fetch-depth: 0`.
 
 Commit message conventions are defined in [TS-9: Version Control](https://kieranpotts.com/standards/009). Commit messages are expected to follow this format:
 
 ```
-<type>: <description>
+<type>: <description>[ - <flag>]
 
-Optional body and/or trailers.
+[<body>]
 ```
 
 Where `<type>` is one of the following:
@@ -33,7 +33,23 @@ in conjunction with the standard set above:
 - `update`: Edits to existing content.
 - `delete`: Removal of outdated or redundant content.
 
+The action also checks that:
+
+- The description contains only lowercase letters, digits, spaces, and common punctuation, and does not end with a period.
+- The flag, if there is one, is `BREAKING`, `INCOMPAT`, `WIP`, `TEMPORARY`, or `EXPERIMENT`, or is listed in the `allow-flags` input.
+- The subject line is at most 72 characters.
+- A blank line separates the subject from the body.
+- There are no trailers, eg. `Closes: #123` or `Co-Authored-By: …`.
+
+`merge` and `revert` messages are exempt from these additional checks.
+
+`validate_commit_message.py` is an exact copy of the hook from `kieranpotts/pre-commit-hooks` v0.6.0. Do not edit it here. When a new version of the hook is released, replace the copy.
+
 I've also published a [pre-commit-hook](https://github.com/kieranpotts/pre-commit-hooks/blob/dev/hooks/validate_commit_message.py), compatible with the [pre-commit framework](https://pre-commit.com/), that does the same checks at time of commit.
+
+## Inputs
+
+- `allow-flags`: Additional flags to allow, separated by spaces, eg. `DRAFT`. Optional.
 
 ## Usage
 

@@ -1,37 +1,53 @@
 name: Validate Commit Messages
 description: This action validates the format of new commit messages.
 
+inputs:
+  allow-flags:
+    description: Additional flags to allow, separated by spaces, eg. "DRAFT".
+    required: false
+    default: ""
+
 runs:
   using: composite
   steps:
 
-    - name: Get log of new commit messages
-      id: log
-      run: |
-        git_log_output=$(git log --format=%s "${BASE_SHA:-$BEFORE_SHA}...${HEAD_SHA:-$GITHUB_REF}")
-
-        echo "::notice::Changed files: $git_log_output"
-
-        {
-          echo "git_log_output<<EOF"
-          echo "$git_log_output"
-          echo "EOF"
-        } >> "$GITHUB_OUTPUT"
-      env:
-        BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        BEFORE_SHA: "${{ github.event.before }}"
-      shell: bash
-
     - name: Validate new commit messages
       run: |
-        echo "$GIT_LOG_OUTPUT" | while read -r line; do
-          echo "Validating commit message on branch: '$line'"
-          if [[ ! $line =~ ^((behavior|chore|create|delete|fix|maintenance|merge|quality|refactor|revert|step|style|update|version): [a-z0-9].*)$ ]]; then
-            echo "Invalid commit message: '$line'"
-            exit 1
-          fi
+        base="${BASE_SHA:-$BEFORE_SHA}"
+        head="${HEAD_SHA:-$GITHUB_REF}"
+
+        # After a force push, the base is no longer on any branch, so it is
+        # missing from the checkout.
+        if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+          git fetch --quiet origin "$base" 2>/dev/null || true
+        fi
+
+        if git cat-file -e "$base^{commit}" 2>/dev/null; then
+          commits=$(git rev-list --reverse "$base..$head")
+        else
+          # The base is all zeros when a branch is first pushed. Check the
+          # commits that are not on any other branch.
+          commits=$(git rev-list --reverse "$head" \
+            --not --exclude="origin/$GITHUB_REF_NAME" --remotes)
+        fi
+
+        args=()
+        for flag in $ALLOW_FLAGS; do
+          args+=("--allow-flag=$flag")
         done
+
+        # Check every commit before failing, to report all errors in one run.
+        status=0
+        for commit in $commits; do
+          echo "Validating commit message: $commit"
+          git log -1 --format=%B "$commit" > "$RUNNER_TEMP/commit-message"
+          python3 "$GITHUB_ACTION_PATH/validate_commit_message.py" \
+            "${args[@]}" "$RUNNER_TEMP/commit-message" || status=1
+        done
+        exit "$status"
       env:
-        GIT_LOG_OUTPUT: "${{ steps.log.outputs.git_log_output }}"
+        ALLOW_FLAGS: ${{ inputs.allow-flags }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        BEFORE_SHA: ${{ github.event.before }}
       shell: bash
