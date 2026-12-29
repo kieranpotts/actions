@@ -8,6 +8,8 @@ Commit message conventions are defined in [TS-9: Version Control](https://kieran
 <type>: <description>[ - <flag>]
 
 [<body>]
+
+[<footers>]
 ```
 
 Where `<type>` is one of the following:
@@ -39,11 +41,12 @@ The action also checks that:
 - The flag, if there is one, is `BREAKING`, `INCOMPAT`, `WIP`, `TEMPORARY`, or `EXPERIMENT`, or is listed in the `allow-flags` input.
 - The subject line is at most 72 characters.
 - A blank line separates the subject from the body.
-- There are no trailers, eg. `Closes: #123` or `Co-Authored-By: …`.
+
+Trailers are allowed, eg. `Closes: #123`.
 
 `merge` and `revert` messages are exempt from these additional checks.
 
-`validate_commit_message.py` is an exact copy of the hook from `kieranpotts/pre-commit-hooks` v0.6.0. Do not edit it here. When a new version of the hook is released, replace the copy.
+`validate_commit_message.py` is an exact copy of the hook from `kieranpotts/pre-commit-hooks` v0.7.0. Do not edit it here. When a new version of the hook is released, replace the copy.
 
 I've also published a [pre-commit-hook](https://github.com/kieranpotts/pre-commit-hooks/blob/dev/hooks/validate_commit_message.py), compatible with the [pre-commit framework](https://pre-commit.com/), that does the same checks at time of commit.
 
