@@ -26,6 +26,11 @@ consumers as `kieranpotts/actions/<name>@<ref>`.
 - There is one workflow per action in `.github/workflows/`, used for
   dogfooding.
 
+## Tools
+
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
+
 ## Rules
 
 - MUST keep each action self-contained in its own directory, with its own
