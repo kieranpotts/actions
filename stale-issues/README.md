@@ -1,6 +1,8 @@
 # Stale issues
 
-This action checks all open issues in a repository and applies a warning label, and an optional comment, the first time each age threshold is crossed. It is designed to be run on a schedule.
+This action checks all open issues in a repository and applies a warning label,
+and an optional comment, the first time each age threshold is crossed. It is
+designed to be run on a schedule.
 
 ## Inputs
 
@@ -19,13 +21,19 @@ This action checks all open issues in a repository and applies a warning label, 
 
 The GitHub token is required and must have read/write permission on issues.
 
-By default, only the first threshold is active (90 days), applying the label `age: 3 months` with no comment. The second and third thresholds are disabled unless explicitly configured.
+By default, only the first threshold is active (90 days), applying the label
+`age: 3 months` with no comment. The second and third thresholds are disabled
+unless explicitly configured.
 
-Age is measured from when the issue was created (`created_at`). The action is idempotent. Once a threshold label has been applied, no further notifications are sent for that threshold.
+Age is measured from when the issue was created (`created_at`). The action is
+idempotent. Once a threshold label has been applied, no further notifications
+are sent for that threshold.
 
 Labels are created automatically if they do not already exist in the repository.
 
-Comments are optional. If a threshold is configured with a corresponding comment, the comment will be added to the issue's thread when the threshold is passed.
+Comments are optional. If a threshold is configured with a corresponding
+comment, the comment will be added to the issue's thread when the threshold is
+passed.
 
 ## Usage
 

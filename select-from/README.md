@@ -1,6 +1,7 @@
 # Select-from
 
-This action selects a value from a list of key/value pairs, so the value can be used in subsequent steps. Typically used to build workflow inputs.
+This action selects a value from a list of key/value pairs, so the value can be
+used in subsequent steps. Typically used to build workflow inputs.
 
 ## Inputs
 

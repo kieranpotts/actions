@@ -1,12 +1,14 @@
 # Change string case
 
-This action accepts any string, and outputs three different versions of it, which are accessible via the job's `outputs` context:
+This action accepts any string, and outputs three different versions of it,
+which are accessible via the job's `outputs` context:
 
 - lowercase (`XyZzY` → `xyzzy`)
 - uppercase (`XyZzY` → `XYZZY`)
 - capitalized (`XyZzY` → `Xyzzy`)
 
-This action is a fork of [Alex Szczuczko's change-string-case-action](https://github.com/ASzc/change-string-case-action/).
+This action is a fork of
+[Alex Szczuczko's change-string-case-action](https://github.com/ASzc/change-string-case-action/).
 
 ## Inputs
 
@@ -16,7 +18,9 @@ This action is a fork of [Alex Szczuczko's change-string-case-action](https://gi
 
 - `lowercase`: `inputStr.toLowerCase()`, eg `XyZzY` → `xyzzy`
 - `uppercase`: `inputStr.toUpperCase()`, eg `XyZzY` → `XYZZY`
-- `capitalized`: `inputStr.charAt(0).toUpperCase() + inputStr.slice(1).toLowerCase()`, eg `XyZzY` -> `Xyzzy`
+- `capitalized`:
+  `inputStr.charAt(0).toUpperCase() + inputStr.slice(1).toLowerCase()`, eg
+  `XyZzY` -> `Xyzzy`
 
 ## Usage
 
